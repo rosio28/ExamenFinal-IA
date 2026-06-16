@@ -1,0 +1,599 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --navy:#0a1628;--navy2:#0f2044;--navy3:#162855;
+  --gold:#c9a84c;--gold2:#e8c96a;--gold3:#f5e0a0;
+  --blue:#1e6fff;--blue2:#4d8fff;--cyan:#00c9ff;
+  --green:#00c97a;--red:#ff4757;--orange:#ffa502;
+  --text:#e8eaf0;--text2:#9aa5c0;--text3:#5a6a8a;
+  --border:rgba(255,255,255,0.08);--card:rgba(255,255,255,0.04);
+}
+body{background:var(--navy);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;overflow-x:hidden;}
+
+/* ── HEADER ── */
+.header{background:linear-gradient(135deg,var(--navy2),var(--navy3));border-bottom:1px solid var(--gold);padding:0 24px;}
+.header-top{display:flex;align-items:center;justify-content:space-between;padding:16px 0 10px;}
+.bank-logo{display:flex;align-items:center;gap:12px;}
+.bank-icon{width:44px;height:44px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;}
+.bank-name{font-size:18px;font-weight:800;color:var(--gold2);letter-spacing:.5px;}
+.bank-sub{font-size:11px;color:var(--text2);letter-spacing:2px;text-transform:uppercase;}
+.header-badge{background:rgba(201,168,76,0.15);border:1px solid var(--gold);padding:6px 14px;border-radius:20px;font-size:11px;color:var(--gold2);letter-spacing:1px;text-transform:uppercase;}
+
+.header-title{text-align:center;padding:12px 0 20px;}
+.header-title h1{font-size:clamp(16px,3vw,26px);font-weight:800;background:linear-gradient(90deg,var(--gold),var(--gold3),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:.5px;}
+.header-title p{font-size:12px;color:var(--text2);margin-top:4px;letter-spacing:1.5px;text-transform:uppercase;}
+
+/* ── NAV ── */
+.nav{display:flex;gap:4px;background:rgba(0,0,0,0.3);padding:12px 24px;border-bottom:1px solid var(--border);overflow-x:auto;flex-wrap:nowrap;}
+.nav button{
+    white-space:nowrap;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(201,168,76,0.3);
+    color:var(--text);
+    padding:12px 20px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:14px;
+    font-weight:700;
+    transition:all .2s;
+}
+
+.nav button:hover{background:rgba(201,168,76,0.1);border-color:var(--gold);color:var(--gold2);}
+.nav button.active{
+    background:linear-gradient(135deg,#c9a84c,#e8c96a);
+    color:#0a1628;
+    border:2px solid #f5e0a0;
+    font-weight:800;
+    box-shadow:0 0 15px rgba(201,168,76,0.5);
+}
+
+/* ── CONTENT ── */
+.content{max-width:960px;margin:0 auto;padding:24px 16px;}
+.section{display:none;}
+.section.active{display:block;}
+
+/* ── CARDS ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:20px;}
+.card-gold{border-color:rgba(201,168,76,0.3);background:rgba(201,168,76,0.04);}
+.card-title{font-size:16px;font-weight:700;color:var(--gold2);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.card-title .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);}
+
+/* ── GRID ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+@media(max-width:600px){.g2,.g3{grid-template-columns:1fr;}}
+
+/* ── STAT BOXES ── */
+.stat{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center;}
+.stat-num{font-size:28px;font-weight:800;font-family:'JetBrains Mono',monospace;}
+.stat-label{font-size:11px;color:var(--text2);margin-top:4px;letter-spacing:1px;text-transform:uppercase;}
+
+/* ── TABLES ── */
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{background:rgba(201,168,76,0.1);color:var(--gold2);padding:10px 12px;text-align:left;font-weight:600;font-size:12px;letter-spacing:.5px;border-bottom:1px solid rgba(201,168,76,0.3);}
+td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:rgba(255,255,255,0.02);}
+.tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;}
+.tag-d{background:rgba(0,201,122,0.15);color:var(--green);border:1px solid rgba(0,201,122,0.3);}
+.tag-i{background:rgba(255,71,87,0.15);color:var(--red);border:1px solid rgba(255,71,87,0.3);}
+.tag-a{background:rgba(201,168,76,0.15);color:var(--gold2);border:1px solid rgba(201,168,76,0.3);}
+.tag-b{background:rgba(255,71,87,0.1);color:#ff8a95;border:1px solid rgba(255,71,87,0.2);}
+.tag-c{background:rgba(0,201,122,0.1);color:#66d9a8;border:1px solid rgba(0,201,122,0.2);}
+.mono{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cyan);}
+
+/* ── FORMULA BOXES ── */
+.fbox{background:rgba(0,201,255,0.06);border-left:3px solid var(--cyan);padding:10px 16px;border-radius:0 8px 8px 0;margin:8px 0;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan);}
+.fbox.gold{border-left-color:var(--gold);background:rgba(201,168,76,0.06);color:var(--gold2);}
+.fbox.green{border-left-color:var(--green);background:rgba(0,201,122,0.06);color:var(--green);}
+.fbox.red{border-left-color:var(--red);background:rgba(255,71,87,0.06);color:#ff8a95;}
+
+/* ── GROUP CARDS ── */
+.grp{border-radius:12px;padding:16px;margin:10px 0;}
+.grp-a{background:rgba(30,111,255,0.06);border:1px solid rgba(30,111,255,0.3);}
+.grp-b{background:rgba(255,71,87,0.06);border:1px solid rgba(255,71,87,0.3);}
+.grp-c{background:rgba(0,201,122,0.06);border:1px solid rgba(0,201,122,0.3);}
+.grp-title{font-size:13px;font-weight:700;margin-bottom:8px;}
+.grp-a .grp-title{color:var(--blue2);}
+.grp-b .grp-title{color:#ff8a95;}
+.grp-c .grp-title{color:#66d9a8;}
+
+/* ── RESULT BOX ── */
+.result{border-radius:16px;padding:24px;text-align:center;margin:16px 0;}
+.result-approved{background:linear-gradient(135deg,rgba(0,201,122,0.15),rgba(0,201,122,0.05));border:2px solid rgba(0,201,122,0.4);}
+.result-rejected{background:linear-gradient(135deg,rgba(255,71,87,0.15),rgba(255,71,87,0.05));border:2px solid rgba(255,71,87,0.4);}
+.result-manual{background:linear-gradient(135deg,rgba(255,165,2,0.15),rgba(255,165,2,0.05));border:2px solid rgba(255,165,2,0.4);}
+.result-pct{font-size:52px;font-weight:800;font-family:'JetBrains Mono',monospace;}
+.result-label{font-size:20px;font-weight:700;margin-top:6px;}
+.result-sub{font-size:12px;color:var(--text2);margin-top:8px;}
+
+/* ── PROGRESS BARS ── */
+.bar-wrap{margin:8px 0;}
+.bar-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;}
+.bar-track{height:10px;background:rgba(255,255,255,0.07);border-radius:5px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:5px;transition:width .8s ease;}
+
+/* ── CALC SECTION ── */
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:600px){.calc-grid{grid-template-columns:1fr;}}
+.input-group{margin-bottom:14px;}
+.input-group label{display:block;font-size:11px;color:var(--text2);margin-bottom:5px;letter-spacing:.5px;text-transform:uppercase;}
+.input-group input{width:100%;background:rgba(255,255,255,0.05);border:1px solid var(--border);color:var(--text);padding:9px 12px;border-radius:8px;font-family:'Inter',sans-serif;font-size:13px;outline:none;transition:border .2s;}
+.input-group input:focus{border-color:var(--gold);}
+.input-group .hint{font-size:10px;color:var(--text3);margin-top:3px;}
+.btn-calc{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a1628;padding:14px;border:none;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;font-family:'Inter',sans-serif;letter-spacing:.5px;transition:opacity .2s;margin-top:8px;}
+.btn-calc:hover{opacity:.9;}
+
+/* ── ARCH SVG SECTION ── */
+.arch-wrap{overflow-x:auto;background:rgba(0,0,0,0.2);border-radius:12px;padding:16px;}
+
+/* ── COMPARISON BARS ── */
+.cmp-row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:12px;}
+.cmp-label{min-width:160px;color:var(--text2);}
+.cmp-bar{flex:1;height:22px;background:rgba(255,255,255,0.05);border-radius:4px;overflow:hidden;position:relative;}
+.cmp-fill{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:8px;font-size:11px;font-weight:600;}
+
+/* ── FOOTER ── */
+.footer{text-align:center;padding:24px;color:var(--text3);font-size:11px;border-top:1px solid var(--border);margin-top:24px;letter-spacing:1px;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <div class="bank-logo">
+      <div class="bank-icon">🏦</div>
+      <div>
+        <div class="bank-name">RNA · Sistema de Evaluación Crediticia</div>
+        <div class="bank-sub">Red Neuronal Artificial · Clientes Formales</div>
+      </div>
+    </div>
+    <div class="header-badge">ASFI Bolivia</div>
+  </div>
+  <div class="header-title">
+    <h1>DISEÑO DE RNA PARA APROBACIÓN DE CRÉDITOS</h1>
+    <br>
+    <p>
+    <span style="
+        color:#e7584e;
+        font-weight:800;
+        background:rgba(255, 0, 0, 0.15);
+        padding:4px 12px;
+        border-radius:20px;
+        border:1px solid rgba(248, 172, 172, 0.4);
+    ">
+        Realizado por Chirinos Ticona Masiel Rosio - Examen Final
+    </span>
+
+</p>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <button class="active" onclick="show('s1',this)">I. Planteamiento</button>
+  <button onclick="show('s2',this)">II. Variables</button>
+  <button onclick="show('s3',this)">III. Arquitectura</button>
+  <button onclick="show('s4',this)">IV. Procesamiento</button>
+  <button onclick="show('s5',this)">V. Ejemplos</button>
+  <button onclick="show('s6',this)">VI. Calculadora</button>
+  <button onclick="show('s7',this)">VII. Comparación</button>
+</div>
+
+<!-- ═══════════════════ S1: PLANTEAMIENTO ═══════════════════ -->
+<div id="s1" class="section active content">
+  <div class="card card-gold">
+    <div class="card-title"><div class="dot"></div>Problema y Justificación</div>
+    <p style="line-height:1.8;color:var(--text2);font-size:14px;">
+      Un banco boliviano necesita evaluar automáticamente si un cliente formal (asalariado con papeleta de pago) es apto para recibir un crédito. A diferencia de un cuestionario de toxicidad donde todas las variables tienen igual peso, en la evaluación crediticia <strong style="color:var(--text);">cada variable tiene un impacto diferente sobre el riesgo financiero</strong>, regulado por la <strong style="color:var(--gold2);">normativa ASFI Bolivia (Circular SB/288/05)</strong> y los principios de <strong style="color:var(--gold2);">Basilea III</strong>.
+    </p>
+  </div>
+
+  <div class="g3">
+    <div class="stat"><div class="stat-num" style="color:var(--blue2);">10</div><div class="stat-label">Variables de Entrada</div></div>
+    <div class="stat"><div class="stat-num" style="color:var(--gold2);">10→3→1</div><div class="stat-label">Arquitectura RNA</div></div>
+    <div class="stat"><div class="stat-num" style="color:var(--green);">0.65</div><div class="stat-label">Umbral Aprobación</div></div>
+  </div>
+
+  <div class="g3" style="margin-top:16px;">
+    <div class="grp grp-a">
+      <div class="grp-title">📊 Grupo A — Capacidad de Pago</div>
+      <div style="font-size:12px;color:var(--text2);">Peso regulatorio: <strong style="color:var(--blue2);">40%</strong><br>4 variables · Determina si el cliente puede pagar la cuota mensualmente</div>
+    </div>
+    <div class="grp grp-b">
+      <div class="grp-title">📋 Grupo B — Historial Crediticio</div>
+      <div style="font-size:12px;color:var(--text2);">Peso regulatorio: <strong style="color:#ff8a95;">35%</strong><br>3 variables · Refleja el comportamiento de pago pasado</div>
+    </div>
+    <div class="grp grp-c">
+      <div class="grp-title">👤 Grupo C — Perfil del Cliente</div>
+      <div style="font-size:12px;color:var(--text2);">Peso regulatorio: <strong style="color:#66d9a8;">25%</strong><br>3 variables · Estabilidad laboral y relación con el banco</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <div class="card-title"><div class="dot"></div>Criterio de Decisión — Regulación ASFI</div>
+    <div class="g3">
+      <div style="background:rgba(0,201,122,0.08);border:1px solid rgba(0,201,122,0.3);border-radius:10px;padding:14px;text-align:center;">
+        <div style="font-size:20px;font-weight:800;color:var(--green);font-family:'JetBrains Mono',monospace;">y ≥ 0.65</div>
+        <div style="font-size:13px;font-weight:600;color:var(--green);margin-top:4px;">✓ APROBADO</div>
+        <div style="font-size:11px;color:var(--text2);margin-top:4px;">Riesgo bajo · Cumple normativa</div>
+      </div>
+      <div style="background:rgba(255,165,2,0.08);border:1px solid rgba(255,165,2,0.3);border-radius:10px;padding:14px;text-align:center;">
+        <div style="font-size:20px;font-weight:800;color:var(--orange);font-family:'JetBrains Mono',monospace;">0.50–0.65</div>
+        <div style="font-size:13px;font-weight:600;color:var(--orange);margin-top:4px;">⚠ REVISIÓN</div>
+        <div style="font-size:11px;color:var(--text2);margin-top:4px;">Análisis manual por oficial</div>
+      </div>
+      <div style="background:rgba(255,71,87,0.08);border:1px solid rgba(255,71,87,0.3);border-radius:10px;padding:14px;text-align:center;">
+        <div style="font-size:20px;font-weight:800;color:var(--red);font-family:'JetBrains Mono',monospace;">y &lt; 0.50</div>
+        <div style="font-size:13px;font-weight:600;color:var(--red);margin-top:4px;">✗ RECHAZADO</div>
+        <div style="font-size:11px;color:var(--text2);margin-top:4px;">Riesgo alto · No cumple</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ S2: VARIABLES ═══════════════════ -->
+<div id="s2" class="section content">
+  <div class="card">
+    <div class="card-title"><div class="dot"></div>Las 10 Variables de Entrada</div>
+    <table>
+      <tr><th>Nº</th><th>Variable</th><th>Rango</th><th>Normalización Xᵢ'</th><th>Tipo</th><th>Wᵢ</th><th>Grupo</th></tr>
+      <tr><td class="mono">X₁</td><td>Ingreso mensual neto (Bs)</td><td>0–30.000</td><td class="mono">Xᵢ / 30.000</td><td><span class="tag tag-d">Directa</span></td><td class="mono">0.25</td><td><span class="tag tag-a">A</span></td></tr>
+      <tr><td class="mono">X₂</td><td>Relación cuota / ingreso (%)</td><td>0–100%</td><td class="mono">1 − Xᵢ/100</td><td><span class="tag tag-i">Inversa</span></td><td class="mono">0.25</td><td><span class="tag tag-a">A</span></td></tr>
+      <tr><td class="mono">X₃</td><td>Monto crédito solicitado (Bs)</td><td>0–500.000</td><td class="mono">1 − Xᵢ/500.000</td><td><span class="tag tag-i">Inversa</span></td><td class="mono">0.25</td><td><span class="tag tag-a">A</span></td></tr>
+      <tr><td class="mono">X₄</td><td>Nº dependientes económicos</td><td>0–8</td><td class="mono">1 − Xᵢ/8</td><td><span class="tag tag-i">Inversa</span></td><td class="mono">0.25</td><td><span class="tag tag-a">A</span></td></tr>
+      <tr><td class="mono">X₅</td><td>Score crediticio INFOCRED</td><td>0–1.000</td><td class="mono">Xᵢ / 1.000</td><td><span class="tag tag-d">Directa</span></td><td class="mono">0.40</td><td><span class="tag tag-b">B</span></td></tr>
+      <tr><td class="mono">X₆</td><td>Mora histórica (meses)</td><td>0–24</td><td class="mono">1 − Xᵢ/24</td><td><span class="tag tag-i">Inversa</span></td><td class="mono">0.35</td><td><span class="tag tag-b">B</span></td></tr>
+      <tr><td class="mono">X₇</td><td>Nº deudas activas</td><td>0–10</td><td class="mono">1 − Xᵢ/10</td><td><span class="tag tag-i">Inversa</span></td><td class="mono">0.25</td><td><span class="tag tag-b">B</span></td></tr>
+      <tr><td class="mono">X₈</td><td>Antigüedad laboral (años)</td><td>0–30</td><td class="mono">Xᵢ / 30</td><td><span class="tag tag-d">Directa</span></td><td class="mono">0.35</td><td><span class="tag tag-c">C</span></td></tr>
+      <tr><td class="mono">X₉</td><td>Patrimonio declarado (Bs)</td><td>0–1.000.000</td><td class="mono">Xᵢ / 1.000.000</td><td><span class="tag tag-d">Directa</span></td><td class="mono">0.30</td><td><span class="tag tag-c">C</span></td></tr>
+      <tr><td class="mono">X₁₀</td><td>Tiempo como cliente (meses)</td><td>0–240</td><td class="mono">Xᵢ / 240</td><td><span class="tag tag-d">Directa</span></td><td class="mono">0.35</td><td><span class="tag tag-c">C</span></td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title"><div class="dot"></div>Lógica de Inversión</div>
+    <div class="g2">
+      <div class="grp grp-c"><div class="grp-title">Variables Directas (Xᵢ'' = Xᵢ')</div><div style="font-size:12px;color:var(--text2);">Valor alto = mejor perfil crediticio.<br>Ej: ingreso alto, score alto, antigüedad alta.</div></div>
+      <div class="grp grp-b"><div class="grp-title">Variables Inversas (Xᵢ'' = 1 − Xᵢ')</div><div style="font-size:12px;color:var(--text2);">Valor alto = mayor riesgo financiero.<br>Ej: mora alta, muchas deudas, cuota/ingreso alto.</div></div>
+    </div>
+    <div class="fbox" style="margin-top:12px;">E = &#123;X₁, X₂, X₃, X₄, X₅, X₆, X₇, X₈, X₉, X₁₀&#125;</div>
+    <div class="fbox">O = &#123;Suma ponderada, Multiplicación&#125;</div>
+    <div class="fbox">F_A(x) = &#123; Σ Wᵢ·Xᵢ'' / Σ Wᵢ &#125; → capa oculta (lineal)</div>
+    <div class="fbox">F_T(x) = &#123; σ(Z) = 1/(1+e⁻ᶻ) &#125; → capa salida (sigmoide)</div>
+  </div>
+</div>
+
+<!-- ═══════════════════ S3: ARQUITECTURA ═══════════════════ -->
+<div id="s3" class="section content">
+  <div class="card">
+    <div class="card-title"><div class="dot"></div>Arquitectura Multicapa 10 → 3 → 1</div>
+    <div class="arch-wrap">
+    <svg width="700" height="440" viewBox="0 0 700 440" role="img">
+      <defs>
+        <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#c9a84c" stroke-width="2" stroke-linecap="round"/>
+        </marker>
+        <linearGradient id="gA" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#1e6fff;stop-opacity:1"/><stop offset="100%" style="stop-color:#4d8fff;stop-opacity:1"/></linearGradient>
+        <linearGradient id="gB" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#ff4757;stop-opacity:1"/><stop offset="100%" style="stop-color:#ff8a95;stop-opacity:1"/></linearGradient>
+        <linearGradient id="gC" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#00c97a;stop-opacity:1"/><stop offset="100%" style="stop-color:#66d9a8;stop-opacity:1"/></linearGradient>
+      </defs>
+
+      <!-- Columna labels -->
+      <text x="70" y="18" font-family="Inter" font-size="12" fill="#9aa5c0" text-anchor="middle" font-weight="600">ENTRADA</text>
+      <text x="350" y="18" font-family="Inter" font-size="12" fill="#9aa5c0" text-anchor="middle" font-weight="600">CAPA OCULTA</text>
+      <text x="580" y="18" font-family="Inter" font-size="12" fill="#9aa5c0" text-anchor="middle" font-weight="600">SALIDA</text>
+
+      <!-- GRUPO A box -->
+      <rect x="5" y="28" width="120" height="145" rx="8" fill="rgba(30,111,255,0.06)" stroke="rgba(30,111,255,0.4)" stroke-width="1.5" stroke-dasharray="5"/>
+      <text x="65" y="42" font-family="Inter" font-size="10" fill="#4d8fff" text-anchor="middle" font-weight="700">GRUPO A</text>
+      <circle cx="65" cy="62" r="16" fill="rgba(30,111,255,0.15)" stroke="#1e6fff" stroke-width="1.5"/><text x="65" y="67" font-family="Inter" font-size="11" fill="#4d8fff" text-anchor="middle">X₁</text>
+      <circle cx="65" cy="95" r="16" fill="rgba(30,111,255,0.15)" stroke="#1e6fff" stroke-width="1.5"/><text x="65" y="100" font-family="Inter" font-size="11" fill="#4d8fff" text-anchor="middle">X₂</text>
+      <circle cx="65" cy="128" r="16" fill="rgba(30,111,255,0.15)" stroke="#1e6fff" stroke-width="1.5"/><text x="65" y="133" font-family="Inter" font-size="11" fill="#4d8fff" text-anchor="middle">X₃</text>
+      <circle cx="65" cy="161" r="16" fill="rgba(30,111,255,0.15)" stroke="#1e6fff" stroke-width="1.5"/><text x="65" y="166" font-family="Inter" font-size="11" fill="#4d8fff" text-anchor="middle">X₄</text>
+
+      <!-- GRUPO B box -->
+      <rect x="5" y="185" width="120" height="120" rx="8" fill="rgba(255,71,87,0.06)" stroke="rgba(255,71,87,0.4)" stroke-width="1.5" stroke-dasharray="5"/>
+      <text x="65" y="199" font-family="Inter" font-size="10" fill="#ff8a95" text-anchor="middle" font-weight="700">GRUPO B</text>
+      <circle cx="65" cy="218" r="16" fill="rgba(255,71,87,0.15)" stroke="#ff4757" stroke-width="1.5"/><text x="65" y="223" font-family="Inter" font-size="11" fill="#ff8a95" text-anchor="middle">X₅</text>
+      <circle cx="65" cy="251" r="16" fill="rgba(255,71,87,0.15)" stroke="#ff4757" stroke-width="1.5"/><text x="65" y="256" font-family="Inter" font-size="11" fill="#ff8a95" text-anchor="middle">X₆</text>
+      <circle cx="65" cy="284" r="16" fill="rgba(255,71,87,0.15)" stroke="#ff4757" stroke-width="1.5"/><text x="65" y="289" font-family="Inter" font-size="11" fill="#ff8a95" text-anchor="middle">X₇</text>
+
+      <!-- GRUPO C box -->
+      <rect x="5" y="318" width="120" height="110" rx="8" fill="rgba(0,201,122,0.06)" stroke="rgba(0,201,122,0.4)" stroke-width="1.5" stroke-dasharray="5"/>
+      <text x="65" y="332" font-family="Inter" font-size="10" fill="#66d9a8" text-anchor="middle" font-weight="700">GRUPO C</text>
+      <circle cx="65" cy="350" r="16" fill="rgba(0,201,122,0.15)" stroke="#00c97a" stroke-width="1.5"/><text x="65" y="355" font-family="Inter" font-size="11" fill="#66d9a8" text-anchor="middle">X₈</text>
+      <circle cx="65" cy="383" r="16" fill="rgba(0,201,122,0.15)" stroke="#00c97a" stroke-width="1.5"/><text x="65" y="388" font-family="Inter" font-size="11" fill="#66d9a8" text-anchor="middle">X₉</text>
+      <circle cx="65" cy="416" r="16" fill="rgba(0,201,122,0.15)" stroke="#00c97a" stroke-width="1.5"/><text x="65" y="421" font-family="Inter" font-size="11" fill="#66d9a8" text-anchor="middle">X₁₀</text>
+
+      <!-- Conexiones A → NA -->
+      <line x1="81" y1="62" x2="310" y2="108" stroke="rgba(30,111,255,0.4)" stroke-width="1"/>
+      <line x1="81" y1="95" x2="310" y2="111" stroke="rgba(30,111,255,0.4)" stroke-width="1"/>
+      <line x1="81" y1="128" x2="310" y2="114" stroke="rgba(30,111,255,0.4)" stroke-width="1"/>
+      <line x1="81" y1="161" x2="310" y2="117" stroke="rgba(30,111,255,0.4)" stroke-width="1"/>
+      <text x="195" y="72" font-family="JetBrains Mono" font-size="9" fill="#4d8fff">W=0.25×4</text>
+
+      <!-- Conexiones B → NB -->
+      <line x1="81" y1="218" x2="310" y2="238" stroke="rgba(255,71,87,0.4)" stroke-width="1"/>
+      <line x1="81" y1="251" x2="310" y2="243" stroke="rgba(255,71,87,0.4)" stroke-width="1"/>
+      <line x1="81" y1="284" x2="310" y2="248" stroke="rgba(255,71,87,0.4)" stroke-width="1"/>
+      <text x="180" y="228" font-family="JetBrains Mono" font-size="9" fill="#ff8a95">0.40|0.35|0.25</text>
+
+      <!-- Conexiones C → NC -->
+      <line x1="81" y1="350" x2="310" y2="370" stroke="rgba(0,201,122,0.4)" stroke-width="1"/>
+      <line x1="81" y1="383" x2="310" y2="375" stroke="rgba(0,201,122,0.4)" stroke-width="1"/>
+      <line x1="81" y1="416" x2="310" y2="380" stroke="rgba(0,201,122,0.4)" stroke-width="1"/>
+      <text x="180" y="360" font-family="JetBrains Mono" font-size="9" fill="#66d9a8">0.35|0.30|0.35</text>
+
+      <!-- Neurona NA -->
+      <circle cx="350" cy="113" r="30" fill="rgba(30,111,255,0.12)" stroke="url(#gA)" stroke-width="2.5"/>
+      <text x="350" y="108" font-family="Inter" font-size="11" fill="#4d8fff" text-anchor="middle" font-weight="700">NA</text>
+      <text x="350" y="121" font-family="Inter" font-size="9" fill="#9aa5c0" text-anchor="middle">f(x)=x</text>
+      <text x="350" y="153" font-family="JetBrains Mono" font-size="10" fill="#4d8fff" text-anchor="middle">yA</text>
+
+      <!-- Neurona NB -->
+      <circle cx="350" cy="243" r="30" fill="rgba(255,71,87,0.12)" stroke="url(#gB)" stroke-width="2.5"/>
+      <text x="350" y="238" font-family="Inter" font-size="11" fill="#ff8a95" text-anchor="middle" font-weight="700">NB</text>
+      <text x="350" y="251" font-family="Inter" font-size="9" fill="#9aa5c0" text-anchor="middle">f(x)=x</text>
+      <text x="350" y="283" font-family="JetBrains Mono" font-size="10" fill="#ff8a95" text-anchor="middle">yB</text>
+
+      <!-- Neurona NC -->
+      <circle cx="350" cy="375" r="30" fill="rgba(0,201,122,0.12)" stroke="url(#gC)" stroke-width="2.5"/>
+      <text x="350" y="370" font-family="Inter" font-size="11" fill="#66d9a8" text-anchor="middle" font-weight="700">NC</text>
+      <text x="350" y="383" font-family="Inter" font-size="9" fill="#9aa5c0" text-anchor="middle">f(x)=x</text>
+      <text x="350" y="415" font-family="JetBrains Mono" font-size="10" fill="#66d9a8" text-anchor="middle">yC</text>
+
+      <!-- Conexiones oculta → salida -->
+      <line x1="380" y1="113" x2="530" y2="218" stroke="rgba(201,168,76,0.7)" stroke-width="2"/>
+      <line x1="380" y1="243" x2="530" y2="226" stroke="rgba(201,168,76,0.7)" stroke-width="2"/>
+      <line x1="380" y1="375" x2="530" y2="234" stroke="rgba(201,168,76,0.7)" stroke-width="2"/>
+      <text x="455" y="158" font-family="JetBrains Mono" font-size="10" fill="#c9a84c" font-weight="600">VA=0.40</text>
+      <text x="455" y="228" font-family="JetBrains Mono" font-size="10" fill="#c9a84c" font-weight="600">VB=0.35</text>
+      <text x="455" y="320" font-family="JetBrains Mono" font-size="10" fill="#c9a84c" font-weight="600">VC=0.25</text>
+
+      <!-- Neurona salida -->
+      <circle cx="580" cy="228" r="38" fill="rgba(201,168,76,0.1)" stroke="#c9a84c" stroke-width="2.5"/>
+      <text x="580" y="218" font-family="Inter" font-size="11" fill="#e8c96a" text-anchor="middle" font-weight="700">σ(Z)</text>
+      <text x="580" y="233" font-family="JetBrains Mono" font-size="10" fill="#9aa5c0" text-anchor="middle">1/(1+e⁻ᶻ)</text>
+      <text x="580" y="246" font-family="Inter" font-size="10" fill="#e8c96a" text-anchor="middle">y final</text>
+
+      <!-- Salida final -->
+      <line x1="618" y1="228" x2="665" y2="228" stroke="#c9a84c" stroke-width="2" marker-end="url(#arw)"/>
+      <text x="670" y="222" font-family="JetBrains Mono" font-size="11" fill="#c9a84c">y∈[0,1]</text>
+      <text x="670" y="238" font-family="Inter" font-size="10" fill="#9aa5c0">Decisión</text>
+    </svg>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-title"><div class="dot"></div>¿Por qué 3 neuronas ocultas?</div>
+      <p style="font-size:13px;color:var(--text2);line-height:1.7;">Cada neurona oculta produce un <strong style="color:var(--text);">índice parcial</strong> de una dimensión del riesgo. Esto permite al banco conocer no solo la decisión final, sino también <strong style="color:var(--gold2);">por qué</strong> se aprueba o rechaza el crédito — transparencia exigida por ASFI.</p>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="dot"></div>¿Por qué sigmoide solo en la salida?</div>
+      <p style="font-size:13px;color:var(--text2);line-height:1.7;">La sigmoide en la salida convierte Z en probabilidad [0,1]. En la capa oculta usamos activación <strong style="color:var(--text);">lineal</strong> para conservar los índices parciales sin comprimir valores distintos hacia 0.5.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ S4: PROCESAMIENTO ═══════════════════ -->
+<div id="s4" class="section content">
+  <div class="card">
+    <div class="card-title"><div class="dot"></div>Procesamiento Completo Paso a Paso</div>
+    <div class="grp grp-a" style="margin-bottom:12px;">
+      <div class="grp-title">Paso 1 — Normalización de entrada</div>
+      <div class="fbox">Directas: Xᵢ' = Xᵢ / Xᵢ_max</div>
+      <div class="fbox">Inversas: Xᵢ'' = 1 − (Xᵢ / Xᵢ_max)</div>
+    </div>
+    <div class="grp grp-a" style="margin-bottom:12px;">
+      <div class="grp-title">Paso 2 — Neurona NA (Capacidad de Pago)</div>
+      <div class="fbox">Z_A = (0.25·X₁'' + 0.25·X₂'' + 0.25·X₃'' + 0.25·X₄'') / 1.00</div>
+      <div class="fbox green">y_A = Z_A &nbsp;&nbsp; [activación lineal f(x)=x]</div>
+    </div>
+    <div class="grp grp-b" style="margin-bottom:12px;">
+      <div class="grp-title">Paso 3 — Neurona NB (Historial Crediticio)</div>
+      <div class="fbox">Z_B = (0.40·X₅'' + 0.35·X₆'' + 0.25·X₇'') / 1.00</div>
+      <div class="fbox green">y_B = Z_B &nbsp;&nbsp; [activación lineal f(x)=x]</div>
+    </div>
+    <div class="grp grp-c" style="margin-bottom:12px;">
+      <div class="grp-title">Paso 4 — Neurona NC (Perfil del Cliente)</div>
+      <div class="fbox">Z_C = (0.35·X₈'' + 0.30·X₉'' + 0.35·X₁₀'') / 1.00</div>
+      <div class="fbox green">y_C = Z_C &nbsp;&nbsp; [activación lineal f(x)=x]</div>
+    </div>
+    <div class="grp" style="background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.3);">
+      <div class="grp-title" style="color:var(--gold2);">Paso 5 — Neurona de Salida (Decisión Final)</div>
+      <div class="fbox gold">Z_final = 0.40·y_A + 0.35·y_B + 0.25·y_C</div>
+      <div class="fbox gold">y = σ(Z_final) = 1 / (1 + e^(−Z_final))</div>
+      <div class="fbox gold">Verificación pesos: 0.40+0.35+0.25 = 1.00 ✓</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title"><div class="dot"></div>Verificación de Pesos por Nivel</div>
+    <table>
+      <tr><th>Neurona</th><th>Σ Pesos Internos</th><th>Peso en Salida</th><th>Válido</th></tr>
+      <tr><td>NA — Capacidad Pago</td><td class="mono">0.25+0.25+0.25+0.25 = 1.00</td><td class="mono" style="color:var(--blue2);">V_A = 0.40</td><td style="color:var(--green);">✓</td></tr>
+      <tr><td>NB — Historial</td><td class="mono">0.40+0.35+0.25 = 1.00</td><td class="mono" style="color:#ff8a95;">V_B = 0.35</td><td style="color:var(--green);">✓</td></tr>
+      <tr><td>NC — Perfil</td><td class="mono">0.35+0.30+0.35 = 1.00</td><td class="mono" style="color:#66d9a8;">V_C = 0.25</td><td style="color:var(--green);">✓</td></tr>
+      <tr><td>Salida</td><td class="mono">0.40+0.35+0.25 = 1.00</td><td>—</td><td style="color:var(--green);">✓</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════════ S5: EJEMPLOS ═══════════════════ -->
+<div id="s5" class="section content">
+  <div class="card card-gold">
+    <div class="card-title"><div class="dot"></div>Ejemplo 1 — Funcionario Público · APROBADO</div>
+    <p style="font-size:12px;color:var(--text2);margin-bottom:12px;">Ministerio de Economía La Paz · Crédito hipotecario · 10 años antigüedad</p>
+    <table>
+      <tr><th>Variable</th><th>Valor Real</th><th>Xᵢ'</th><th>Tipo</th><th>Xᵢ''</th><th>Wᵢ</th><th>Wᵢ·Xᵢ''</th></tr>
+      <tr><td>X₁ Ingreso neto</td><td>14.000 Bs</td><td class="mono">0.467</td><td><span class="tag tag-d">D</span></td><td class="mono">0.467</td><td class="mono">0.25</td><td class="mono" style="color:var(--blue2);">0.117</td></tr>
+      <tr><td>X₂ Cuota/ingreso</td><td>25%</td><td class="mono">0.250</td><td><span class="tag tag-i">I</span></td><td class="mono">0.750</td><td class="mono">0.25</td><td class="mono" style="color:var(--blue2);">0.188</td></tr>
+      <tr><td>X₃ Monto solicitado</td><td>100.000 Bs</td><td class="mono">0.200</td><td><span class="tag tag-i">I</span></td><td class="mono">0.800</td><td class="mono">0.25</td><td class="mono" style="color:var(--blue2);">0.200</td></tr>
+      <tr><td>X₄ Nº dependientes</td><td>2 pers.</td><td class="mono">0.250</td><td><span class="tag tag-i">I</span></td><td class="mono">0.750</td><td class="mono">0.25</td><td class="mono" style="color:var(--blue2);">0.188</td></tr>
+      <tr><td>X₅ Score INFOCRED</td><td>850 pts</td><td class="mono">0.850</td><td><span class="tag tag-d">D</span></td><td class="mono">0.850</td><td class="mono">0.40</td><td class="mono" style="color:#ff8a95;">0.340</td></tr>
+      <tr><td>X₆ Mora histórica</td><td>0 meses</td><td class="mono">0.000</td><td><span class="tag tag-i">I</span></td><td class="mono">1.000</td><td class="mono">0.35</td><td class="mono" style="color:#ff8a95;">0.350</td></tr>
+      <tr><td>X₇ Nº deudas</td><td>1 deuda</td><td class="mono">0.100</td><td><span class="tag tag-i">I</span></td><td class="mono">0.900</td><td class="mono">0.25</td><td class="mono" style="color:#ff8a95;">0.225</td></tr>
+      <tr><td>X₈ Antigüedad</td><td>10 años</td><td class="mono">0.333</td><td><span class="tag tag-d">D</span></td><td class="mono">0.333</td><td class="mono">0.35</td><td class="mono" style="color:#66d9a8;">0.117</td></tr>
+      <tr><td>X₉ Patrimonio</td><td>200.000 Bs</td><td class="mono">0.200</td><td><span class="tag tag-d">D</span></td><td class="mono">0.200</td><td class="mono">0.30</td><td class="mono" style="color:#66d9a8;">0.060</td></tr>
+      <tr><td>X₁₀ Tiempo cliente</td><td>84 meses</td><td class="mono">0.350</td><td><span class="tag tag-d">D</span></td><td class="mono">0.350</td><td class="mono">0.35</td><td class="mono" style="color:#66d9a8;">0.123</td></tr>
+    </table>
+    <div class="g3" style="margin-top:16px;">
+      <div class="grp grp-a"><div class="grp-title">NA · Capacidad Pago</div><div class="fbox" style="font-size:12px;">Z_A = 0.117+0.188+0.200+0.188 = 0.693<br>y_A = 0.693</div></div>
+      <div class="grp grp-b"><div class="grp-title">NB · Historial</div><div class="fbox" style="font-size:12px;">Z_B = 0.340+0.350+0.225 = 0.915<br>y_B = 0.915</div></div>
+      <div class="grp grp-c"><div class="grp-title">NC · Perfil</div><div class="fbox" style="font-size:12px;">Z_C = 0.117+0.060+0.123 = 0.300<br>y_C = 0.300</div></div>
+    </div>
+    <div class="fbox gold" style="margin-top:12px;">Z_final = 0.40×0.693 + 0.35×0.915 + 0.25×0.300 = 0.277+0.320+0.075 = 0.672</div>
+    <div class="fbox gold">y = σ(0.672) = 1/(1+e⁻⁰·⁶⁷²) = 1/1.510 = 0.662</div>
+    <div class="result result-approved">
+      <div class="result-pct" style="color:var(--green);">66.2%</div>
+      <div class="result-label" style="color:var(--green);">✓ CRÉDITO APROBADO</div>
+      <div class="result-sub">y = 0.662 ≥ 0.65 · Pago: 69.3% · Historial: 91.5% · Perfil: 30.0%</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px;">
+    <div class="card-title"><div class="dot" style="background:var(--red);"></div>Ejemplo 2 — Empleado con Mora · RECHAZADO</div>
+    <p style="font-size:12px;color:var(--text2);margin-bottom:12px;">Empresa privada · Historial de mora · Múltiples deudas activas</p>
+    <div class="g3">
+      <div class="grp grp-a"><div class="grp-title">NA · Capacidad Pago</div><div class="fbox" style="font-size:12px;">Z_A = 0.032+0.080+0.110+0.094 = 0.316<br>y_A = 0.316</div></div>
+      <div class="grp grp-b"><div class="grp-title">NB · Historial</div><div class="fbox" style="font-size:12px;">Z_B = 0.116+0.204+0.100 = 0.420<br>y_B = 0.420</div></div>
+      <div class="grp grp-c"><div class="grp-title">NC · Perfil</div><div class="fbox" style="font-size:12px;">Z_C = 0.012+0.002+0.005 = 0.019<br>y_C = 0.019</div></div>
+    </div>
+    <div class="fbox red" style="margin-top:12px;">Z_final = 0.40×0.316 + 0.35×0.420 + 0.25×0.019 = 0.126+0.147+0.005 = 0.278</div>
+    <div class="fbox red">y = σ(0.278) = 1/(1+e⁻⁰·²⁷⁸) = 1/1.757 = 0.431</div>
+    <div class="result result-rejected">
+      <div class="result-pct" style="color:var(--red);">43.1%</div>
+      <div class="result-label" style="color:var(--red);">✗ CRÉDITO RECHAZADO</div>
+      <div class="result-sub">y = 0.431 &lt; 0.50 · Pago: 31.6% · Historial: 42.0% · Perfil: 1.9%</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ S6: CALCULADORA ═══════════════════ -->
+<div id="s6" class="section content">
+  <div class="card card-gold">
+    <div class="card-title"><div class="dot"></div>Calculadora de Riesgo Crediticio · RNA en Tiempo Real</div>
+    <p style="font-size:12px;color:var(--text2);margin-bottom:16px;">Ingrese los datos del cliente para obtener la evaluación automática de la RNA.</p>
+    <div class="calc-grid">
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--blue2);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;">GRUPO A — Capacidad de Pago</div>
+        <div class="input-group"><label>X₁ · Ingreso mensual neto (Bs)</label><input type="number" id="x1" placeholder="Ej: 8000" min="0" max="30000"><div class="hint">Rango: 0 – 30.000 Bs</div></div>
+        <div class="input-group"><label>X₂ · Relación cuota / ingreso (%)</label><input type="number" id="x2" placeholder="Ej: 30" min="0" max="100"><div class="hint">Rango: 0 – 100%</div></div>
+        <div class="input-group"><label>X₃ · Monto crédito solicitado (Bs)</label><input type="number" id="x3" placeholder="Ej: 50000" min="0" max="500000"><div class="hint">Rango: 0 – 500.000 Bs</div></div>
+        <div class="input-group"><label>X₄ · Nº dependientes económicos</label><input type="number" id="x4" placeholder="Ej: 2" min="0" max="8"><div class="hint">Rango: 0 – 8 personas</div></div>
+        <div style="font-size:11px;font-weight:700;color:#66d9a8;letter-spacing:1px;text-transform:uppercase;margin:16px 0 10px;">GRUPO C — Perfil del Cliente</div>
+        <div class="input-group"><label>X₈ · Antigüedad laboral (años)</label><input type="number" id="x8" placeholder="Ej: 5" min="0" max="30"><div class="hint">Rango: 0 – 30 años</div></div>
+        <div class="input-group"><label>X₉ · Patrimonio declarado (Bs)</label><input type="number" id="x9" placeholder="Ej: 80000" min="0" max="1000000"><div class="hint">Rango: 0 – 1.000.000 Bs</div></div>
+        <div class="input-group"><label>X₁₀ · Tiempo como cliente (meses)</label><input type="number" id="x10" placeholder="Ej: 24" min="0" max="240"><div class="hint">Rango: 0 – 240 meses</div></div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:#ff8a95;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;">GRUPO B — Historial Crediticio</div>
+        <div class="input-group"><label>X₅ · Score crediticio INFOCRED</label><input type="number" id="x5" placeholder="Ej: 700" min="0" max="1000"><div class="hint">Rango: 0 – 1.000 puntos</div></div>
+        <div class="input-group"><label>X₆ · Mora histórica (meses)</label><input type="number" id="x6" placeholder="Ej: 0" min="0" max="24"><div class="hint">Rango: 0 – 24 meses</div></div>
+        <div class="input-group"><label>X₇ · Nº deudas activas</label><input type="number" id="x7" placeholder="Ej: 1" min="0" max="10"><div class="hint">Rango: 0 – 10 deudas</div></div>
+        <button class="btn-calc" onclick="calcRNA()">⚡ EVALUAR CON RNA</button>
+        <div id="calc-result" style="margin-top:16px;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ S7: COMPARACIÓN ═══════════════════ -->
+<div id="s7" class="section content">
+  <div class="card">
+    <div class="card-title"><div class="dot"></div>Comparación de Ambos Clientes</div>
+    <table>
+      <tr><th>Indicador</th><th style="color:var(--green);">Cliente Aprobado</th><th style="color:var(--red);">Cliente Rechazado</th></tr>
+      <tr><td>Ingreso mensual</td><td style="color:var(--green);">14.000 Bs</td><td style="color:var(--red);">3.800 Bs</td></tr>
+      <tr><td>Score INFOCRED</td><td style="color:var(--green);">850 pts</td><td style="color:var(--red);">290 pts</td></tr>
+      <tr><td>Mora histórica</td><td style="color:var(--green);">0 meses</td><td style="color:var(--red);">10 meses</td></tr>
+      <tr><td>Deudas activas</td><td style="color:var(--green);">1</td><td style="color:var(--red);">6</td></tr>
+      <tr><td>y_A (Capacidad Pago)</td><td class="mono" style="color:var(--blue2);">0.693 · 69.3%</td><td class="mono" style="color:var(--red);">0.316 · 31.6%</td></tr>
+      <tr><td>y_B (Historial)</td><td class="mono" style="color:var(--blue2);">0.915 · 91.5%</td><td class="mono" style="color:var(--red);">0.420 · 42.0%</td></tr>
+      <tr><td>y_C (Perfil)</td><td class="mono" style="color:var(--blue2);">0.300 · 30.0%</td><td class="mono" style="color:var(--red);">0.019 · 1.9%</td></tr>
+      <tr><td>Z_final</td><td class="mono">0.672</td><td class="mono">0.278</td></tr>
+      <tr><td><strong>y = σ(Z)</strong></td><td class="mono" style="color:var(--green);font-weight:700;">0.662 → 66.2%</td><td class="mono" style="color:var(--red);font-weight:700;">0.431 → 43.1%</td></tr>
+      <tr><td><strong>Decisión</strong></td><td style="color:var(--green);font-weight:700;">✓ APROBADO</td><td style="color:var(--red);font-weight:700;">✗ RECHAZADO</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title"><div class="dot"></div>Visualización de Índices por Dimensión</div>
+    <div style="margin-bottom:16px;">
+      <div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:10px;">CLIENTE APROBADO</div>
+      <div class="cmp-row"><div class="cmp-label">NA · Capacidad Pago</div><div class="cmp-bar"><div class="cmp-fill" style="width:69.3%;background:linear-gradient(90deg,var(--blue),var(--blue2));">69.3%</div></div></div>
+      <div class="cmp-row"><div class="cmp-label">NB · Historial</div><div class="cmp-bar"><div class="cmp-fill" style="width:91.5%;background:linear-gradient(90deg,var(--green),#66d9a8);">91.5%</div></div></div>
+      <div class="cmp-row"><div class="cmp-label">NC · Perfil</div><div class="cmp-bar"><div class="cmp-fill" style="width:30%;background:linear-gradient(90deg,#ffa502,#ffd166);">30.0%</div></div></div>
+      <div class="cmp-row"><div class="cmp-label" style="color:var(--gold2);font-weight:600;">RESULTADO FINAL</div><div class="cmp-bar"><div class="cmp-fill" style="width:66.2%;background:linear-gradient(90deg,var(--gold),var(--gold2));">66.2% ✓</div></div></div>
+    </div>
+    <div>
+      <div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:10px;">CLIENTE RECHAZADO</div>
+      <div class="cmp-row"><div class="cmp-label">NA · Capacidad Pago</div><div class="cmp-bar"><div class="cmp-fill" style="width:31.6%;background:linear-gradient(90deg,var(--red),#ff8a95);">31.6%</div></div></div>
+      <div class="cmp-row"><div class="cmp-label">NB · Historial</div><div class="cmp-bar"><div class="cmp-fill" style="width:42%;background:linear-gradient(90deg,var(--red),#ff8a95);">42.0%</div></div></div>
+      <div class="cmp-row"><div class="cmp-label">NC · Perfil</div><div class="cmp-bar"><div class="cmp-fill" style="width:1.9%;background:linear-gradient(90deg,var(--red),#ff8a95);"></div></div></div>
+      <div class="cmp-row"><div class="cmp-label" style="color:var(--red);font-weight:600;">RESULTADO FINAL</div><div class="cmp-bar"><div class="cmp-fill" style="width:43.1%;background:linear-gradient(90deg,var(--red),#ff6b6b);">43.1% ✗</div></div></div>
+    </div>
+    <div style="margin-top:16px;padding:12px;background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.2);border-radius:8px;">
+      <div style="font-size:12px;color:var(--text2);line-height:1.6;"><strong style="color:var(--gold2);">Línea de umbral de aprobación: 65%</strong> — Nótese que el cliente rechazado falla principalmente en el Grupo B (Historial) y C (Perfil), que son los indicadores de mayor riesgo regulatorio según ASFI Bolivia.</div>
+    </div>
+  </div>
+</div>
+
+<div class="footer content">
+  CHIRINOS TICONA MASIEL ROSIO · SISTEMAS INTELIGENTES · EXAMEN FINAL<br>
+  RNA PARA APROBACIÓN DE CRÉDITOS · NORMATIVA ASFI BOLIVIA · BASILEA III
+</div>
+
+<script>
+function show(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function calcRNA(){
+  const get=(id,max,inv)=>{
+    const v=parseFloat(document.getElementById(id).value);
+    if(isNaN(v)||v<0) return null;
+    const n=Math.min(v,max)/max;
+    return inv?1-n:n;
+  };
+  const x1=get('x1',30000,false),x2=get('x2',100,true),x3=get('x3',500000,true),x4=get('x4',8,true);
+  const x5=get('x5',1000,false),x6=get('x6',24,true),x7=get('x7',10,true);
+  const x8=get('x8',30,false),x9=get('x9',1000000,false),x10=get('x10',240,false);
+  if([x1,x2,x3,x4,x5,x6,x7,x8,x9,x10].some(v=>v===null)){
+    document.getElementById('calc-result').innerHTML='<div style="color:var(--red);font-size:13px;padding:12px;background:rgba(255,71,87,0.1);border-radius:8px;border:1px solid rgba(255,71,87,0.3);">⚠ Por favor complete todos los campos.</div>';
+    return;
+  }
+  const yA=0.25*x1+0.25*x2+0.25*x3+0.25*x4;
+  const yB=0.40*x5+0.35*x6+0.25*x7;
+  const yC=0.35*x8+0.30*x9+0.35*x10;
+  const zf=0.40*yA+0.35*yB+0.25*yC;
+  const y=1/(1+Math.exp(-zf));
+  const pct=(y*100).toFixed(1);
+  let cls,icon,label,detail;
+  if(y>=0.65){cls='result-approved';icon='✓';label='CRÉDITO APROBADO';detail='color:var(--green)';}
+  else if(y>=0.50){cls='result-manual';icon='⚠';label='REVISIÓN MANUAL';detail='color:var(--orange)';}
+  else{cls='result-rejected';icon='✗';label='CRÉDITO RECHAZADO';detail='color:var(--red)';}
+  document.getElementById('calc-result').innerHTML=`
+    <div class="result ${cls}">
+      <div class="result-pct" style="${detail}">${pct}%</div>
+      <div class="result-label" style="${detail}">${icon} ${label}</div>
+      <div class="result-sub">y = ${y.toFixed(3)} | Pago: ${(yA*100).toFixed(1)}% | Historial: ${(yB*100).toFixed(1)}% | Perfil: ${(yC*100).toFixed(1)}%</div>
+    </div>
+    <div style="margin-top:10px;">
+      <div class="cmp-row"><div class="cmp-label" style="font-size:11px;">NA Capacidad Pago</div><div class="cmp-bar"><div class="cmp-fill" style="width:${(yA*100).toFixed(1)}%;background:linear-gradient(90deg,var(--blue),var(--blue2));">${(yA*100).toFixed(1)}%</div></div></div>
+      <div class="cmp-row"><div class="cmp-label" style="font-size:11px;">NB Historial</div><div class="cmp-bar"><div class="cmp-fill" style="width:${(yB*100).toFixed(1)}%;background:linear-gradient(90deg,#ff4757,#ff8a95);">${(yB*100).toFixed(1)}%</div></div></div>
+      <div class="cmp-row"><div class="cmp-label" style="font-size:11px;">NC Perfil</div><div class="cmp-bar"><div class="cmp-fill" style="width:${(yC*100).toFixed(1)}%;background:linear-gradient(90deg,var(--green),#66d9a8);">${(yC*100).toFixed(1)}%</div></div></div>
+    </div>`;
+}
+</script>
+</body>
+</html>
